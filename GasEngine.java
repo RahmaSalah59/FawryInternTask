@@ -25,8 +25,17 @@ public class GasEngine implements Engine{
     }
 
     @Override
-    public void setSpeed(int speed) {
-        this.currentSpeed = speed;
+    public void changeSpeed(int newSpeed) {
+        while (newSpeed > currentSpeed){
+            increase();
+        }
+        while (newSpeed < currentSpeed){
+            decrease();
+        }
+    }
+    @Override
+    public void setSpeed(int newSpeed){
+        currentSpeed = newSpeed;
     }
 
     @Override

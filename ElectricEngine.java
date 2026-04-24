@@ -22,9 +22,21 @@ public class ElectricEngine  implements Engine{
         if(currentSpeed > 0) currentSpeed-=1;
         System.out.println("current speed is "+currentSpeed);
     }
+
     @Override
-    public void setSpeed(int speed) {
-        this.currentSpeed = speed;
+    public void setSpeed(int newSpeed) {
+        currentSpeed = newSpeed;
+    }
+
+
+    @Override
+    public void changeSpeed(int newSpeed) {
+        while (newSpeed > currentSpeed){
+            increase();
+        }
+        while (newSpeed < currentSpeed){
+            decrease();
+        }
     }
 
     @Override

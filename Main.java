@@ -12,7 +12,11 @@ public class Main {
         mycar.Brake();
         mycar.stop();
 
-        CarFactory.replaceEngine(mycar,engine);
+        mycar.Brake();
+        mycar.Brake();
+        mycar.Brake();
+        mycar.stop();
+        CarFactory.replaceEngine(mycar,EngineType.Gas);
 
         mycar.start();
         mycar.accelerate();

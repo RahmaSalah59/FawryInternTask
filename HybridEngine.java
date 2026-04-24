@@ -14,26 +14,44 @@ public class HybridEngine implements Engine {
     }
     @Override
     public void increase() {
+
+        if (currentSpeed ==49){
+            electricEngine.stop();
+            gasEngine.start();
+            currentEngine = gasEngine;
+            currentEngine.setSpeed(currentSpeed);
+        }
+
         this.currentEngine.increase();
+        currentSpeed ++;
     }
     @Override
     public void decrease() {
-            this.currentEngine.decrease();
-    }
-    @Override
-    public void setSpeed(int speed){
-        if (currentSpeed < 50 && speed >=50){
-            gasEngine.start();
-            electricEngine.stop();
-            currentEngine = gasEngine;
-        }
-        if (currentSpeed > 50 && speed <=50 && speed!=0){
-            electricEngine.start();
+
+        if (currentSpeed ==50){
             gasEngine.stop();
-            currentEngine = electricEngine;
+            electricEngine.start();
+            currentEngine = gasEngine;
+            currentEngine.setSpeed(currentSpeed);
         }
-        currentSpeed = speed;
-        currentEngine.setSpeed(speed);
+        this.currentEngine.decrease();
+        currentSpeed --;
+    }
+
+    @Override
+    public void setSpeed(int newSpeed) {
+        currentSpeed = newSpeed;
+        currentEngine.setSpeed(currentSpeed);
+    }
+
+    @Override
+    public void changeSpeed(int newSpeed) { //40   60
+        while (newSpeed > currentSpeed){
+            increase();
+        }
+        while (newSpeed < currentSpeed){
+            decrease();
+        }
     }
 
     @Override

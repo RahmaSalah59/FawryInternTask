@@ -1,8 +1,7 @@
 public class CarFactory {
     public static Car createCar(EngineType engineType) throws Exception {
         Car car = new Car();
-        Engine engine = createEngine(engineType);
-        replaceEngine(car, engine);
+        replaceEngine(car, engineType);
         return car;
     }
     private static Engine createEngine(EngineType engineType) throws Exception {
@@ -17,9 +16,14 @@ public class CarFactory {
                 throw new Exception("Unknown Engine type");
         }
     }
-    static Car replaceEngine(Car car, Engine engine){
+    static Car replaceEngine(Car car, EngineType engineType) throws Exception {
+        if (car.engine.getSpeed() > 0) {
+            System.out.println("can't install the engine while car is working");
+            return  car;
+        }
         System.out.println("Installing Engine...");
-        car.setEngine(engine);
+        Engine newEngine = createEngine(engineType);
+        car.setEngine(newEngine);
       return car;
     }
 
